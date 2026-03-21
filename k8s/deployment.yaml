@@ -24,7 +24,14 @@ spec:
       containers:
         - name: practica-cicd
           image: ghcr.io/toni-pl/practica-cicd:v1.0.0
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Always
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsUser: 10000
+            capabilities:
+              drop:
+                - ALL
           ports:
             - containerPort: 8000
           livenessProbe:
