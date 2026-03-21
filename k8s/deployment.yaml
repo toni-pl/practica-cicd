@@ -16,6 +16,7 @@ spec:
       labels:
         app: practica-cicd
     spec:
+      automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
@@ -42,6 +43,7 @@ spec:
             requests:
               memory: "128Mi"
               cpu: "100m"
+              ephemeral-storage: "100Mi"
             limits:
               memory: "256Mi"
               cpu: "500m"
