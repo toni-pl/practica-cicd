@@ -113,7 +113,8 @@ def multiply_numbers(request: CalculatorRequest):
     }
 
 
-@app.post("/divide", response_model=CalculatorResponse)
+@app.post("/divide", response_model=CalculatorResponse,
+          responses={400: {"description": "Cannot divide by zero"}})
 def divide_numbers(request: CalculatorRequest):
     """Divide two numbers.
 
