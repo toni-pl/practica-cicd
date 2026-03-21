@@ -2,6 +2,23 @@
 
 Repositorio de práctica de CI/CD con una API FastAPI, GitHub Actions, GHCR y despliegue GitOps con ArgoCD.
 
+## Indice
+
+- [Que incluye](#qué-incluye)
+- [Arquitectura](#arquitectura)
+- [Estructura](#estructura)
+- [Arranque local](#arranque-local)
+- [Endpoints](#endpoints)
+- [Calidad en local](#calidad-en-local)
+- [Git Flow](#git-flow)
+- [Pipeline CI/CD](#pipeline-cicd)
+- [Secretos necesarios](#secretos-necesarios)
+- [Artefacto publicado](#artefacto-publicado)
+- [Kubernetes y ArgoCD](#kubernetes-y-argocd)
+- [Flujo GitOps](#flujo-gitops)
+- [Evidencias](#evidencias)
+- [Recursos](#recursos)
+
 ## Qué incluye
 
 - API FastAPI con endpoints de calculadora
@@ -13,6 +30,40 @@ Repositorio de práctica de CI/CD con una API FastAPI, GitHub Actions, GHCR y de
 - Manifiestos de Kubernetes
 - Aplicación ArgoCD para sincronizar el despliegue
 - Cluster local con Kind
+
+## Arquitectura
+
+```
+┌────────────────┐    push     ┌──────────────────────────────────────┐
+│   Developer    │────────────►│           GitHub Actions             │
+│  (local)       │             │                                      │
+└────────────────┘             │  build-test ► sonarcloud ► snyk      │
+                               │       │                              │
+                               │       ▼ (solo main)                  │
+                               │  docker-build-push                   │
+                               └──────────┬───────────────────────────┘
+                                          │ push image
+                                          ▼
+                               ┌──────────────────────┐
+                               │        GHCR          │
+                               │  ghcr.io/toni-pl/    │
+                               │  practica-cicd       │
+                               └──────────────────────┘
+                                          │
+                          update tag      │
+┌────────────────┐     (manual commit)    │
+│   k8s/         │◄───────────────────────┘
+│   deployment   │
+│   .yaml        │
+└───────┬────────┘
+        │ git push
+        ▼
+┌──────────────────────┐    sync    ┌──────────────────────┐
+│       ArgoCD         │───────────►│  Kubernetes (Kind)   │
+│  watches main branch │            │  namespace:          │
+│                      │            │  practica-cicd       │
+└──────────────────────┘            └──────────────────────┘
+```
 
 ## Estructura
 
