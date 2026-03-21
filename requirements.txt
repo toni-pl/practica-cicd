@@ -1,17 +1,8 @@
-# FastAPI and web server
 fastapi==0.135.1
 uvicorn[standard]==0.42.0
-
-# HTTP client for testing
 httpx==0.28.1
-
-# Testing
 pytest==9.0.2
 pytest-cov==7.0.0
-
-# Code quality and linting
 flake8==7.3.0
 bandit==1.9.4
-
-# Type hints
 pydantic==2.12.5
