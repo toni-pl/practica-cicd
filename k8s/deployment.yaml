@@ -23,7 +23,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: practica-cicd
-          image: ghcr.io/toni-pl/practica-cicd:v1.0.0
+          image: ghcr.io/toni-pl/practica-cicd:sha-58af44f
           imagePullPolicy: Always
           securityContext:
             allowPrivilegeEscalation: false
